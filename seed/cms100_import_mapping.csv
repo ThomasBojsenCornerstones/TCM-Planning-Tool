@@ -1,0 +1,31 @@
+column_index,column_letter,export_header,canonical_field,type,pad_to,notes
+1,A,Fac,facility,text,,Facility. 130 in all current data
+2,B,Grp tec cl,gtc,text,,Group technology class. Empty on 87% of orders in the 2 Dec 2026 export
+3,C,User-def fld 2,user_field_2,text,,"Empty in all current data. Kept, not used"
+4,D,MO no,order_no,text,,Order number. Shown as 'Pln ord' (5 digits) in the M3 screenshots; 'MO no' (10 digits) in current exports. Becomes PLPN in the upload
+5,E,Resp,responsible,text,,Planner responsible. Becomes RESP in the upload
+6,F,Acd,acquisition_code,text,,Becomes PUIT in the upload
+7,G,Sched no,schedule_no,text,,Default schedule-number source (setting schedule_number_source)
+8,H,Str dt,start_date,date,,"Accept a date cell, YYYYMMDD number or DDMMYY number with or without leading zero (151026 and 71026)"
+9,I,Start,start_time,time,,"HMM as integer, e.g. 700 = 07:00, 2359 = 23:59"
+10,J,Order qty alt,quantity,decimal,,
+11,K,Mun,unit,text,,STK or M
+12,L,Sts,status,text,2,Two-character text. Normalise 90 and '90' to '90'
+13,M,Pri,priority,text,,
+14,N,Aro,alternate_routing,text,2,Two-character text. Normalise 1 and '01' to '01'
+15,O,Whs,warehouse,text,,131 in all current data
+16,P,Product,product_no,text,,Keep as text (15 digits)
+17,Q,Name,item_name,text,,Holds 'TYPE H x W x T' for most parts; source of dimensions in legacy mode
+18,R,AM,am,text,,"Empty in current data. Kept, not used"
+19,S,Template item,template_item,text,,T-<item group> pattern
+20,T,F 3,family_code_m3,text,,"Matches the family in item_groups.csv except DRFRONTU and FRONTU (M3: FU, table: F)"
+21,U,Item grp,item_group,text,,
+22,V,Target value,target_value,text,,e.g. 3800000218_F
+23,W,Ref order,ref_order_no,text,,Used by the split rule (R09)
+24,X,Ref ol,ref_order_line,text,,
+25,Y,Roc,ref_order_category,text,,Values 1 and 3 in current data
+26,Z,Heigh,item_height_m,decimal,,In metres. Equals the third number in the name (thickness) for 98% of orders
+27,AA,Lengt,item_length_m,decimal,,In metres. Equals the first number in the name for 99% of orders
+28,AB,Net weight,net_weight,decimal,,
+29,AC,Sched no,schedule_no_alt1,text,,Second schedule-number column. Differs from G on 45 orders in the 2 Dec export; warn
+30,AD,Sched no,schedule_no_alt2,text,,Third schedule-number column. Differs from G on 80 orders in the 2 Dec export; warn

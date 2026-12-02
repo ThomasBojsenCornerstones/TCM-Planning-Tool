@@ -1,0 +1,107 @@
+{
+  "app": {
+    "product": "Planning on the line",
+    "logoAlt": "TCM Group"
+  },
+  "menu": {
+    "import": "Load orders",
+    "plan": "Plan",
+    "decisions": "Needs decision",
+    "schedule": "Schedule",
+    "send": "Send to M3",
+    "rules": "Planning rules",
+    "factories": "Factories",
+    "history": "History",
+    "main": "Main menu",
+    "workflow": "Workflow",
+    "setup": "Setup"
+  },
+  "header": {
+    "languageSwitch": "DA",
+    "languageSwitchLabel": "Skift til dansk",
+    "factory": "Factory",
+    "chooseFactory": "Choose factory"
+  },
+  "footer": {
+    "factory": "Factory",
+    "ruleSet": "Rule set",
+    "ruleSetValue": "{{approved}} of {{total}} rules approved",
+    "lastRun": "Last run",
+    "never": "No runs yet",
+    "offline": "No connection to the server"
+  },
+  "pages": {
+    "import": {
+      "title": "Load orders",
+      "lead": "Load the M3 export (CMS100). The file is checked before its orders are used in the plan.",
+      "emptyTitle": "No file loaded",
+      "emptyText": "Once the export is loaded, the number of orders, rejected rows and warnings appear here."
+    },
+    "plan": {
+      "title": "Plan",
+      "lead": "Orders in the sequence they run on the line, grouped in blocks by technology group, family and size.",
+      "emptyTitle": "No plan yet",
+      "emptyText": "Load orders first. The plan follows the planning rules, and every order can explain why it is where it is."
+    },
+    "decisions": {
+      "title": "Needs decision",
+      "lead": "Orders the rules cannot place on their own. They wait for the planner's choice.",
+      "emptyTitle": "Nothing to decide",
+      "emptyText": "Orders without a sort rule or with conflicting data are collected here."
+    },
+    "schedule": {
+      "title": "Schedule",
+      "lead": "Set start date, start time and schedule number for one or more blocks at once.",
+      "emptyTitle": "No blocks to schedule",
+      "emptyText": "Once the plan exists, its blocks appear here, ready for times and schedule numbers."
+    },
+    "send": {
+      "title": "Send to M3",
+      "lead": "Create the M3 upload file (PMS170MI) with the final sequence and schedule.",
+      "emptyTitle": "Nothing to send",
+      "emptyText": "The upload file can be created once every block has a start date, start time and schedule number."
+    },
+    "rules": {
+      "title": "Planning rules",
+      "lead": "The rules that sequence the orders, written as a planner would say them. Each rule has an owner, a version and a source.",
+      "loading": "Loading rules …",
+      "error": "The rules could not be loaded."
+    },
+    "factories": {
+      "title": "Factories",
+      "lead": "Factories and work centres. A new factory inherits the shared rules and can have its own.",
+      "emptyTitle": "Factory setup",
+      "emptyText": "Create and maintain factories, their M3 setup and their own rules here."
+    },
+    "history": {
+      "title": "History",
+      "lead": "Earlier runs with the rule versions used, and a comparison with the workbook.",
+      "emptyTitle": "No runs yet",
+      "emptyText": "Every run is saved with its orders, rules and explanations."
+    }
+  },
+  "steps": {
+    "1": "Prepare data",
+    "2": "Find family",
+    "3": "Read dimensions",
+    "4": "Sequence",
+    "5": "Check",
+    "manual": "Manual steps"
+  },
+  "rule": {
+    "status": {
+      "draft": "Draft",
+      "approved": "Approved",
+      "retired": "Retired"
+    },
+    "version": "Version {{version}}",
+    "owner": "Owner",
+    "noOwner": "No owner",
+    "scope": "Applies to",
+    "source": "Source",
+    "assumptions": "Assumptions",
+    "confirmed": "confirmed",
+    "notConfirmed": "not confirmed",
+    "scopeGlobal": "All factories"
+  }
+}

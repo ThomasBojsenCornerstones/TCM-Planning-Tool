@@ -1,0 +1,14 @@
+fixtures/private/*
+!fixtures/private/README.md
+*.sqlite
+*.db
+node_modules/
+__pycache__/
+.venv/
+dist/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+test-results/
+playwright-report/
+*.tsbuildinfo

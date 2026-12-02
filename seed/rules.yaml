@@ -1,0 +1,181 @@
+# Rule catalogue extracted from "MASTER Planlægning på gaden PMS100 - PMS170 SWB WAR".
+# Every rule starts as status: draft, owner: null. Planners approve them in the rule library.
+# scope_proposal: global | parameterised | factory_specific | to_be_decided
+# step: 1 klargoer_data | 2 find_familie | 3 laes_maal | 4 laeg_raekkefoelge | 5 kontroller | manual
+
+rules:
+  - key: R01
+    type: normalise
+    step: 1
+    title_da: "Ordrer der indgår i planen"
+    description_en: "All orders in CMS100 report TCM_MMOPLP_01, view TCM90-00. Converts types and dates; filters by status."
+    scope_proposal: parameterised
+    source: "M3 CMS100 report TCM_MMOPLP_01; sheet '1. upload' screenshots"
+    params:
+      accepted_date_formats: [excel_date, yyyymmdd, ddmmyy]
+      statuses_in_scope_setting: statuses_in_scope
+    assumptions:
+      - "The CMS100 report's own filters select the right orders (filters not visible in the workbook)."
+
+  - key: R09
+    type: inherit_from_reference
+    step: 1
+    title_da: "Splitdele følger deres moderdel"
+    description_en: "An order with item group SPLIT and a Ref order takes GTC and item group from the referenced order."
+    scope_proposal: to_be_decided
+    source: "VBA macro Module1.Opdater_SPLIT_Parts"
+    params:
+      trigger_item_group: SPLIT
+      reference_field: ref_order_no
+      match_field: order_no
+      copy_fields: [gtc, item_group]
+    assumptions:
+      - "Split parts should run with their parent part."
+
+  - key: R02
+    type: lookup_family
+    step: 2
+    title_da: "Varegrupper der kører sammen"
+    description_en: "Looks up the item group in the item-group table and returns its family ('Sammen med'). Not found gives blank."
+    scope_proposal: parameterised
+    source: "PMS100 - PMS170 col AE; Højde eller Bredde først cols A-B"
+    params:
+      reference_table: item_groups
+      family_source_setting: family_source
+
+  - key: R03
+    type: extract_dimensions
+    step: 3
+    title_da: "Højde: første mål i varenavnet"
+    description_en: "Height = first number in the item name. 'SIDE 2144 x 580 x 16_3' gives 2144."
+    scope_proposal: global
+    source: "PMS100 - PMS170 col AF"
+    params:
+      dimension: height
+      name_pattern: '^\S+\s+([\d.]+)\s+x\s+([\d.]+)\s+x'
+      group_index: 1
+      decimal_separator: "."
+      dimension_source_setting: dimension_source
+
+  - key: R04
+    type: extract_dimensions
+    step: 3
+    title_da: "Bredde: andet mål i varenavnet"
+    description_en: "Width = second number in the item name. Thickness (third number) is not used."
+    scope_proposal: global
+    source: "PMS100 - PMS170 col AG"
+    params:
+      dimension: width
+      name_pattern: '^\S+\s+([\d.]+)\s+x\s+([\d.]+)\s+x'
+      group_index: 2
+      decimal_separator: "."
+      dimension_source_setting: dimension_source
+
+  - key: R05
+    type: primary_dimension
+    step: 3
+    title_da: "Hvilket mål gøres færdigt først"
+    description_en: "Per item group: width first when the width instruction says 'Finish one size before moving on', otherwise height first."
+    scope_proposal: parameterised
+    source: "Højde eller Bredde først col E (formula on text in col C)"
+    params:
+      reference_table: item_groups
+      field: finish_first
+    assumptions:
+      - "Finishing one size before moving on reduces changeovers on the line (not confirmed)."
+      - "BOTTOM has no instruction text and therefore falls to height first (not confirmed)."
+
+  - key: R06
+    type: primary_dimension
+    step: 3
+    title_da: "Ordrer uden sorteringsregel"
+    description_en: "No rule for the item group: legacy behaviour sorts height first and marks 'MANGLER REGEL'."
+    scope_proposal: global
+    source: "PMS100 - PMS170 cols AH, AJ"
+    params:
+      behaviour_setting: missing_rule_behaviour
+      legacy_default_dimension: height
+      legacy_flag_text: "MANGLER REGEL"
+
+  - key: R07
+    type: sequence
+    step: 4
+    title_da: "Sorteringsværdier"
+    description_en: "Primary sort value = value of the primary dimension; secondary = the other dimension."
+    scope_proposal: global
+    source: "PMS100 - PMS170 cols AH, AI"
+    params: {}
+
+  - key: R08
+    type: sequence
+    step: 4
+    title_da: "Rækkefølge på linjen"
+    description_en: "Sort by GTC A-Z, family A-Z, primary largest first, secondary largest first, product A-Z."
+    scope_proposal: parameterised
+    source: "Excel sort dialog (screenshot on sheet PMS100 - PMS170)"
+    params:
+      keys:
+        - {field: gtc, direction: asc}
+        - {field: family, direction: asc}
+        - {field: primary_sort_value, direction: desc}
+        - {field: secondary_sort_value, direction: desc}
+        - {field: product_no, direction: asc}
+      legacy_excel_semantics: true   # asc: numbers < text < blanks; desc: text > numbers, blanks last; formula "" is text
+      block_break_fields: [gtc, family, primary_sort_value]
+    assumptions:
+      - "Material/colour group first, then family, then size gives the fewest changeovers (not confirmed)."
+
+  - key: R10
+    type: manual
+    step: manual
+    title_da: "Teknologigrupper (GTC)"
+    description_en: "Reference list of 36 GTC codes with descriptions. Column C (1 or 2 on carcass codes) is unlabelled."
+    scope_proposal: factory_specific
+    source: "Sheet TABEL TIL GTC"
+    params:
+      reference_table: gtc_codes
+
+  - key: R11
+    type: manual
+    step: manual
+    title_da: "Starttid og schedule-nummer"
+    description_en: "The planner sets start date, start time and schedule number per block. Saved numbers look like year + week + 3 digits (202641005)."
+    scope_proposal: to_be_decided
+    source: "Sheet '1. upload' screenshots; saved schedule numbers"
+    params:
+      mode_setting: schedule_number_mode
+    assumptions:
+      - "Schedule number convention year + week + running number (inferred from data, not confirmed)."
+
+  - key: R12
+    type: manual
+    step: manual
+    title_da: "Upload til M3 (PMS170MI)"
+    description_en: "PMS170MI Updat file: CONO 90, PLPN, RESP, PUIT, SCHN, STDT, MSTI, PSTS 60, DSP1/3/4/6/7/8 = 1. Implemented as export-adapter configuration."
+    scope_proposal: parameterised
+    source: "PMS170MI-Update MASTER template (screenshots)"
+    params:
+      mapping_file: pms170mi_export_mapping.csv
+
+  - key: R13
+    type: manual
+    step: manual
+    title_da: "Schedule-numre på operationer (PMS230)"
+    description_en: "For listed MOs: product and operation at work centre M6300 from the PMS230 export, current schedule number, GTC from the main sheet; new schedule number and sequence entered by hand."
+    scope_proposal: factory_specific
+    source: "Sheets 'PMS 230' and 'INDSÆT Ad hoc report PMS230'"
+    params:
+      work_centre: M6300
+
+  - key: R14
+    type: validate
+    step: 5
+    title_da: "Kontrol før planen sendes"
+    description_en: "Flags orders the planner must look at: no GTC, no family rule, no dimensions in the name, schedule-number columns that disagree."
+    scope_proposal: global
+    source: "Added for the POC: makes the workbook's silent cases visible (MANGLER REGEL, blank GTC)"
+    params:
+      checks: [missing_gtc, missing_rule, missing_dimensions, schedule_no_mismatch]
+      decision_checks: []
+    assumptions:
+      - "These are the cases a planner wants to see before sending the plan (not confirmed)."

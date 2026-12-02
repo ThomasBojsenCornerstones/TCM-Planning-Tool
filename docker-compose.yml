@@ -1,0 +1,25 @@
+services:
+  api:
+    build: ./backend
+    environment:
+      PLANNING_DATABASE_URL: sqlite:////data/planning.sqlite
+      PLANNING_SEED_DIR: /seed
+      PLANNING_PRIVATE_DIR: /fixtures/private
+    volumes:
+      - ./seed:/seed:ro
+      - ./fixtures/private:/fixtures/private:ro
+      - planning-data:/data
+    ports:
+      - "8000:8000"
+
+  web:
+    build: ./frontend
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
+
+volumes:
+  planning-data:

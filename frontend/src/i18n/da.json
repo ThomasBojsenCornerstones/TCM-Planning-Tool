@@ -1,0 +1,107 @@
+{
+  "app": {
+    "product": "Planlægning på linjen",
+    "logoAlt": "TCM Group"
+  },
+  "menu": {
+    "import": "Hent ordrer",
+    "plan": "Plan",
+    "decisions": "Kræver beslutning",
+    "schedule": "Tidsplan",
+    "send": "Send til M3",
+    "rules": "Planlægningsregler",
+    "factories": "Fabrikker",
+    "history": "Historik",
+    "main": "Hovedmenu",
+    "workflow": "Arbejdsgang",
+    "setup": "Opsætning"
+  },
+  "header": {
+    "languageSwitch": "EN",
+    "languageSwitchLabel": "Switch to English",
+    "factory": "Fabrik",
+    "chooseFactory": "Vælg fabrik"
+  },
+  "footer": {
+    "factory": "Fabrik",
+    "ruleSet": "Regelsæt",
+    "ruleSetValue": "{{approved}} af {{total}} regler godkendt",
+    "lastRun": "Seneste kørsel",
+    "never": "Ingen kørsler endnu",
+    "offline": "Ingen forbindelse til serveren"
+  },
+  "pages": {
+    "import": {
+      "title": "Hent ordrer",
+      "lead": "Indlæs eksporten fra M3 (CMS100). Filen kontrolleres, før ordrerne bruges i planen.",
+      "emptyTitle": "Ingen fil indlæst",
+      "emptyText": "Når eksporten er hentet, vises antal ordrer, afviste rækker og advarsler her."
+    },
+    "plan": {
+      "title": "Plan",
+      "lead": "Ordrerne i den rækkefølge, de skal køre på linjen, samlet i blokke efter teknologigruppe, familie og størrelse.",
+      "emptyTitle": "Ingen plan endnu",
+      "emptyText": "Hent ordrer først. Planen dannes ud fra planlægningsreglerne, og hver ordre kan forklare, hvorfor den ligger, hvor den ligger."
+    },
+    "decisions": {
+      "title": "Kræver beslutning",
+      "lead": "Ordrer, som reglerne ikke kan placere alene. De venter på planlæggerens valg.",
+      "emptyTitle": "Intet at beslutte",
+      "emptyText": "Ordrer uden sorteringsregel eller med uoverensstemmende oplysninger samles her."
+    },
+    "schedule": {
+      "title": "Tidsplan",
+      "lead": "Sæt startdato, starttid og schedule-nummer for en eller flere blokke ad gangen.",
+      "emptyTitle": "Ingen blokke at planlægge",
+      "emptyText": "Når planen er dannet, vises blokkene her, klar til at få tid og schedule-nummer."
+    },
+    "send": {
+      "title": "Send til M3",
+      "lead": "Dan uploadfilen til M3 (PMS170MI) med den færdige rækkefølge og tidsplan.",
+      "emptyTitle": "Intet at sende",
+      "emptyText": "Uploadfilen kan dannes, når alle blokke har startdato, starttid og schedule-nummer."
+    },
+    "rules": {
+      "title": "Planlægningsregler",
+      "lead": "Reglerne, der lægger ordrerne i rækkefølge, skrevet som planlæggeren ville sige dem. Hver regel har en ejer, en version og en kilde.",
+      "loading": "Henter regler …",
+      "error": "Reglerne kunne ikke hentes."
+    },
+    "factories": {
+      "title": "Fabrikker",
+      "lead": "Fabrikker og arbejdsstationer. En ny fabrik arver de fælles regler og kan have sine egne.",
+      "emptyTitle": "Fabriksopsætning",
+      "emptyText": "Her oprettes og vedligeholdes fabrikker, deres M3-opsætning og egne regler."
+    },
+    "history": {
+      "title": "Historik",
+      "lead": "Tidligere kørsler med de regelversioner, der blev brugt, og sammenligning med regnearket.",
+      "emptyTitle": "Ingen kørsler endnu",
+      "emptyText": "Hver kørsel gemmes med sine ordrer, regler og forklaringer."
+    }
+  },
+  "steps": {
+    "1": "Klargør data",
+    "2": "Find familie",
+    "3": "Læs mål",
+    "4": "Læg rækkefølge",
+    "5": "Kontrollér",
+    "manual": "Manuelle trin"
+  },
+  "rule": {
+    "status": {
+      "draft": "Kladde",
+      "approved": "Godkendt",
+      "retired": "Udgået"
+    },
+    "version": "Version {{version}}",
+    "owner": "Ejer",
+    "noOwner": "Ingen ejer",
+    "scope": "Gælder for",
+    "source": "Kilde",
+    "assumptions": "Antagelser",
+    "confirmed": "bekræftet",
+    "notConfirmed": "ikke bekræftet",
+    "scopeGlobal": "Alle fabrikker"
+  }
+}

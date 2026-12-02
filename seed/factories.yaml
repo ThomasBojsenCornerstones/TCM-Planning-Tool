@@ -1,0 +1,29 @@
+# Scope hierarchy: global -> factory -> work centre / line.
+scopes:
+  - id: global
+    name_da: "Alle fabrikker"
+
+  - id: facility:130
+    parent: global
+    name_da: "Fabrik 130"      # business name open; workbook path points to Nettoline production planning
+    m3:
+      company: "90"            # shown as 90 in the upload template; environment label "TRN 090/100"
+      division: "100"
+      facility: "130"
+      warehouse: "131"
+      planned_order_status_on_upload: "60"
+      warning_flags: [DSP1, DSP3, DSP4, DSP6, DSP7, DSP8]
+    import:
+      source: cms100_file
+      report: TCM_MMOPLP_01
+      view: "TCM90-00"
+    export:
+      sink: pms170mi_file
+      mapping_file: pms170mi_export_mapping.csv
+
+  - id: facility:130/wc:M6300
+    parent: facility:130
+    name_da: "Arbejdsstation M6300"
+
+# The demo factory for milestone M7 ("Fabrik Demo") is NOT seeded here:
+# it must be created through the FABRIKKER screen to prove that a factory is configuration only.

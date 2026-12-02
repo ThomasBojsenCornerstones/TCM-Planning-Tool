@@ -1,0 +1,66 @@
+# Settings per scope. Defaults reproduce the workbook (legacy mode).
+# question_da / options_da are shown in the interface; keys are used in code.
+
+settings:
+  - key: statuses_in_scope
+    scope: facility:130
+    value: all
+    options: [all, list]
+    question_da: "Hvilke ordrestatusser skal med i planen?"
+
+  - key: missing_rule_behaviour
+    scope: global
+    value: legacy_height_and_flag
+    options: [legacy_height_and_flag, needs_decision]
+    question_da: "Hvad skal der ske med ordrer uden sorteringsregel?"
+    options_da:
+      legacy_height_and_flag: "Sorter efter højde og markér dem"
+      needs_decision: "Læg dem under Kræver beslutning"
+
+  - key: schedule_number_mode
+    scope: facility:130
+    value: manual
+    options: [manual, pattern]
+    pattern: "{year}{week:02}{seq:03}"
+    question_da: "Hvordan dannes schedule-numre?"
+
+  - key: schedule_number_source
+    scope: facility:130
+    value: schedule_no
+    options: [schedule_no, schedule_no_alt1, schedule_no_alt2]
+    question_da: "Hvilken kolonne med schedule-nummer gælder?"
+
+  - key: family_source
+    scope: global
+    value: item_group_table
+    options: [item_group_table, m3_field_f3]
+    question_da: "Hvor kommer familien fra?"
+
+  - key: dimension_source
+    scope: global
+    value: item_name
+    options: [item_name, m3_item_fields_then_name]
+    question_da: "Hvor læses målene fra?"
+
+  - key: export_quantity
+    scope: facility:130
+    value: empty
+    options: [empty, from_order]
+    question_da: "Skal antal (ORQA) sendes med til M3?"
+
+  - key: export_routing
+    scope: facility:130
+    value: empty
+    options: [empty, from_order]
+    question_da: "Skal alternativ rute (AOID) sendes med til M3?"
+
+  - key: import_row_limit
+    scope: global
+    value: 9999
+    question_da: "Ved hvor mange rækker er eksporten sandsynligvis afkortet?"
+
+  - key: import_row_limit_action
+    scope: global
+    value: warn
+    options: [warn, stop]
+    question_da: "Hvad skal der ske, når filen rammer grænsen?"

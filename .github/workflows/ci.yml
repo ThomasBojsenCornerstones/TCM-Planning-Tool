@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m venv backend/.venv && backend/.venv/bin/pip install -q -e "backend[dev]"
+      - name: No factory codes in source
+        run: make guard
+      - run: cd backend && .venv/bin/ruff check . && .venv/bin/ruff format --check .
+      - run: make test-backend
+
+  frontend:
+    runs-on: ubuntu-latest
+    needs: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python -m venv backend/.venv && backend/.venv/bin/pip install -q -e "backend[dev]"
+      - run: make seed
+      - run: cd backend && (.venv/bin/uvicorn app.main:app --port 8000 &) && sleep 3
+      - run: cd frontend && npm ci && npm run lint
+      - run: cd frontend && npx playwright install --with-deps chromium && npm run test:e2e
