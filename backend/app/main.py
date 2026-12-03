@@ -43,7 +43,10 @@ def health() -> dict[str, str]:
 @app.get("/api/scopes")
 def list_scopes(session: Session = Depends(get_session)) -> list[dict[str, Any]]:
     scopes = session.scalars(select(Scope).order_by(Scope.id)).all()
-    return [{"id": s.id, "parent_id": s.parent_id, "kind": s.kind, "name_da": s.name_da} for s in scopes]
+    return [
+        {"id": s.id, "parent_id": s.parent_id, "kind": s.kind, "name_da": s.name_da, "config": s.config or {}}
+        for s in scopes
+    ]
 
 
 @app.get("/api/status")
@@ -144,6 +147,26 @@ async def create_import(
     return {"id": batch.id, "report": batch.report, "orders": len(batch.orders)}
 
 
+@app.get("/api/imports")
+def list_imports(
+    scope: str = Query(...), limit: int = Query(20, le=200), session: Session = Depends(get_session)
+) -> list[dict[str, Any]]:
+    _scope(session, scope)
+    rows = session.scalars(
+        select(ImportBatch).where(ImportBatch.scope_id == scope).order_by(ImportBatch.id.desc()).limit(limit)
+    ).all()
+    return [
+        {
+            "id": b.id,
+            "filename": b.filename,
+            "created_at": b.created_at.isoformat() if b.created_at else None,
+            "report": b.report,
+            "orders": len(b.orders),
+        }
+        for b in rows
+    ]
+
+
 @app.get("/api/imports/{batch_id}")
 def get_import(batch_id: int, session: Session = Depends(get_session)) -> dict[str, Any]:
     batch = session.get(ImportBatch, batch_id)
@@ -191,6 +214,40 @@ def _run(session: Session, plan_id: int) -> PlanRun:
     return run
 
 
+@app.get("/api/plans")
+def list_plans(
+    scope: str = Query(...), limit: int = Query(50, le=500), session: Session = Depends(get_session)
+) -> list[dict[str, Any]]:
+    _scope(session, scope)
+    rows = session.execute(
+        select(
+            PlanRun.id,
+            PlanRun.created_at,
+            PlanRun.summary,
+            PlanRun.rule_versions,
+            PlanRun.schedule,
+            ImportBatch.filename,
+            ImportBatch.id,
+        )
+        .join(ImportBatch, ImportBatch.id == PlanRun.import_batch_id)
+        .where(PlanRun.scope_id == scope)
+        .order_by(PlanRun.id.desc())
+        .limit(limit)
+    ).all()
+    return [
+        {
+            "id": r[0],
+            "created_at": r[1].isoformat() if r[1] else None,
+            "summary": r[2],
+            "rule_versions": r[3],
+            "scheduled_blocks": len(r[4] or {}),
+            "filename": r[5],
+            "import_id": r[6],
+        }
+        for r in rows
+    ]
+
+
 @app.get("/api/plans/{plan_id}")
 def get_plan(plan_id: int, session: Session = Depends(get_session)) -> dict[str, Any]:
     return _plan_payload(_run(session, plan_id))
@@ -233,6 +290,24 @@ def set_schedule(plan_id: int, req: ScheduleRequest, session: Session = Depends(
     run.schedule = schedule
     session.commit()
     return {"schedule": run.schedule}
+
+
+@app.get("/api/plans/{plan_id}/export/preview")
+def export_preview(
+    plan_id: int, limit: int = Query(8, ge=1, le=100), session: Session = Depends(get_session)
+) -> dict[str, Any]:
+    from app.adapters.pms170mi_file import build_records
+
+    run = _run(session, plan_id)
+    ctx = services.export_context(session, run.scope_id)
+    lines = services.plan_lines(run)
+    columns = sorted(ctx.columns, key=lambda c: c.position)
+    return {
+        "fields": [c.field for c in columns],
+        "descriptions": [c.description or c.field for c in columns],
+        "rows": build_records(lines[:limit], ctx),
+        "total_rows": len(lines),
+    }
 
 
 @app.get("/api/plans/{plan_id}/export")

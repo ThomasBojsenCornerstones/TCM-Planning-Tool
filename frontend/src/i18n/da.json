@@ -1,8 +1,5 @@
 {
-  "app": {
-    "product": "Planlægning på linjen",
-    "logoAlt": "TCM Group"
-  },
+  "app": { "product": "Planlægning på linjen", "logoAlt": "TCM Group" },
   "menu": {
     "import": "Hent ordrer",
     "plan": "Plan",
@@ -16,6 +13,17 @@
     "workflow": "Arbejdsgang",
     "setup": "Opsætning"
   },
+  "rail": {
+    "noFile": "Ingen fil endnu",
+    "orders": "{{count}} ordrer",
+    "blocks": "{{count}} blokke",
+    "toDecide": "{{count}} at afgøre",
+    "nothingToDecide": "Intet at afgøre",
+    "scheduled": "{{done}} af {{total}} blokke",
+    "ready": "Klar til afsendelse",
+    "notReady": "Venter på tidsplan",
+    "waiting": "Venter"
+  },
   "header": {
     "languageSwitch": "EN",
     "languageSwitchLabel": "Switch to English",
@@ -28,57 +36,34 @@
     "ruleSetValue": "{{approved}} af {{total}} regler godkendt",
     "lastRun": "Seneste kørsel",
     "never": "Ingen kørsler endnu",
-    "offline": "Ingen forbindelse til serveren"
+    "offline": "Ingen forbindelse til serveren",
+    "online": "Forbundet",
+    "legacy": "Rækkefølge som regnearket"
   },
-  "pages": {
-    "import": {
-      "title": "Hent ordrer",
-      "lead": "Indlæs eksporten fra M3 (CMS100). Filen kontrolleres, før ordrerne bruges i planen.",
-      "emptyTitle": "Ingen fil indlæst",
-      "emptyText": "Når eksporten er hentet, vises antal ordrer, afviste rækker og advarsler her."
-    },
-    "plan": {
-      "title": "Plan",
-      "lead": "Ordrerne i den rækkefølge, de skal køre på linjen, samlet i blokke efter teknologigruppe, familie og størrelse.",
-      "emptyTitle": "Ingen plan endnu",
-      "emptyText": "Hent ordrer først. Planen dannes ud fra planlægningsreglerne, og hver ordre kan forklare, hvorfor den ligger, hvor den ligger."
-    },
-    "decisions": {
-      "title": "Kræver beslutning",
-      "lead": "Ordrer, som reglerne ikke kan placere alene. De venter på planlæggerens valg.",
-      "emptyTitle": "Intet at beslutte",
-      "emptyText": "Ordrer uden sorteringsregel eller med uoverensstemmende oplysninger samles her."
-    },
-    "schedule": {
-      "title": "Tidsplan",
-      "lead": "Sæt startdato, starttid og schedule-nummer for en eller flere blokke ad gangen.",
-      "emptyTitle": "Ingen blokke at planlægge",
-      "emptyText": "Når planen er dannet, vises blokkene her, klar til at få tid og schedule-nummer."
-    },
-    "send": {
-      "title": "Send til M3",
-      "lead": "Dan uploadfilen til M3 (PMS170MI) med den færdige rækkefølge og tidsplan.",
-      "emptyTitle": "Intet at sende",
-      "emptyText": "Uploadfilen kan dannes, når alle blokke har startdato, starttid og schedule-nummer."
-    },
-    "rules": {
-      "title": "Planlægningsregler",
-      "lead": "Reglerne, der lægger ordrerne i rækkefølge, skrevet som planlæggeren ville sige dem. Hver regel har en ejer, en version og en kilde.",
-      "loading": "Henter regler …",
-      "error": "Reglerne kunne ikke hentes."
-    },
-    "factories": {
-      "title": "Fabrikker",
-      "lead": "Fabrikker og arbejdsstationer. En ny fabrik arver de fælles regler og kan have sine egne.",
-      "emptyTitle": "Fabriksopsætning",
-      "emptyText": "Her oprettes og vedligeholdes fabrikker, deres M3-opsætning og egne regler."
-    },
-    "history": {
-      "title": "Historik",
-      "lead": "Tidligere kørsler med de regelversioner, der blev brugt, og sammenligning med regnearket.",
-      "emptyTitle": "Ingen kørsler endnu",
-      "emptyText": "Hver kørsel gemmes med sine ordrer, regler og forklaringer."
-    }
+  "common": {
+    "step": "Trin {{n}} af 5",
+    "loading": "Henter …",
+    "error": "Noget gik galt. Prøv igen.",
+    "none": "–",
+    "showAll": "Vis alle {{n}}",
+    "showFewer": "Vis færre",
+    "heightFirst": "Højde først",
+    "widthFirst": "Bredde først",
+    "noRule": "Ingen regel",
+    "noGtc": "Uden teknologigruppe",
+    "ordersCount_one": "{{count}} ordre",
+    "ordersCount_other": "{{count}} ordrer",
+    "goToImport": "Hent ordrer",
+    "goToPlan": "Se planen",
+    "goToSchedule": "Til tidsplanen",
+    "goToSend": "Til afsendelse"
+  },
+  "dimension": { "height": "højde", "width": "bredde" },
+  "flags": {
+    "missing_gtc": "Uden teknologigruppe",
+    "missing_rule": "Uden sorteringsregel",
+    "missing_dimensions": "Uden mål i navnet",
+    "schedule_no_mismatch": "Schedule-numre afviger"
   },
   "steps": {
     "1": "Klargør data",
@@ -88,20 +73,270 @@
     "5": "Kontrollér",
     "manual": "Manuelle trin"
   },
-  "rule": {
-    "status": {
-      "draft": "Kladde",
-      "approved": "Godkendt",
-      "retired": "Udgået"
+  "pages": {
+    "import": {
+      "title": "Hent ordrer",
+      "lead": "Indlæs eksporten fra M3. Filen kontrolleres række for række, før ordrerne bruges i planen.",
+      "dropTitle": "Træk eksporten hertil",
+      "dropText": "Eller klik for at vælge filen. CMS100-eksport som Excel (.xlsx, .xlsm) eller CSV.",
+      "choose": "Vælg fil",
+      "reading": "Læser filen …",
+      "latest": "Seneste fil",
+      "where": "Ark {{sheet}} · overskrifter i række {{row}}",
+      "whereCsv": "Overskrifter i række {{row}}",
+      "read": "Rækker læst",
+      "accepted": "Ordrer klar",
+      "rejected": "Afvist",
+      "warnings": "Advarsler",
+      "issuesTitle": "Det fandt vi i filen",
+      "rejectedTitle": "Afvist",
+      "warningTitle": "Advarsel",
+      "rows": "Række {{rows}}",
+      "rowsMore": "Række {{rows}} og {{more}} flere",
+      "cleanTitle": "Filen er i orden",
+      "cleanText": "Alle rækker kunne læses, og der er ingen advarsler.",
+      "nextTitle": "Næste skridt",
+      "nextText": "Planlægningsreglerne lægger ordrerne i rækkefølge. Hver ordre kan bagefter forklare, hvorfor den ligger, hvor den ligger.",
+      "makePlan": "Dan plan",
+      "planning": "Danner plan …",
+      "blockedTitle": "Importen er stoppet",
+      "blockedText": "Filen har ramt eksportens rækkegrænse og er sandsynligvis afkortet. Hent eksporten igen i mindre dele.",
+      "rejectedFile": "Filen kunne ikke læses"
     },
-    "version": "Version {{version}}",
+    "plan": {
+      "title": "Plan",
+      "lead": "Ordrerne i den rækkefølge, de skal køre på linjen – samlet efter teknologigruppe, familie og størrelse.",
+      "inPlan": "Ordrer i planen",
+      "blocks": "Blokke",
+      "groups": "Teknologigrupper",
+      "flagged": "Markeret",
+      "toDecide": "At afgøre",
+      "search": "Søg ordre, emne eller varenummer",
+      "all": "Alle",
+      "onlyFlagged": "Kun markerede",
+      "index": "Teknologigrupper",
+      "bandMeta": "{{orders}} · {{blocks}} blokke",
+      "noMatch": "Ingen ordrer matcher søgningen.",
+      "why": "Hvorfor her?",
+      "columns": {
+        "block": "Blok",
+        "pos": "Nr.",
+        "order": "Ordre",
+        "item": "Emne",
+        "itemGroup": "Varegruppe",
+        "family": "Familie",
+        "first": "Først",
+        "primary": "1. værdi",
+        "secondary": "2. værdi",
+        "product": "Varenummer",
+        "note": "Bemærkning"
+      },
+      "emptyTitle": "Ingen plan endnu",
+      "emptyText": "Hent ordrer fra M3 først. Planen dannes ud fra planlægningsreglerne."
+    },
+    "why": {
+      "title": "Hvorfor her?",
+      "position": "Plads",
+      "of": "af {{total}}",
+      "block": "Blok",
+      "notPlaced": "Ikke placeret",
+      "path": "Kort fortalt",
+      "ruleMeta": "{{rule}} · version {{version}} · {{status}}",
+      "close": "Luk",
+      "loading": "Henter forklaringen …"
+    },
+    "decisions": {
+      "title": "Kræver beslutning",
+      "lead": "Ordrer, som reglerne ikke kan placere alene, eller som mangler oplysninger. Her ser du, hvad der venter på et valg.",
+      "emptyTitle": "Intet at afgøre",
+      "emptyText": "Alle ordrer i planen er placeret af en regel, og ingen mangler oplysninger.",
+      "orders": "ordrer",
+      "itemGroups": "Fordelt på varegrupper",
+      "inPlan": "Ligger i planen",
+      "waiting": "Venter",
+      "reasons": {
+        "missing_rule": {
+          "title": "Varegrupper uden sorteringsregel",
+          "legacy": "Ordrerne sorteres efter højde og markeres, som i regnearket. Afgør, om varegrupperne skal have deres egen regel i varegruppetabellen.",
+          "decide": "Ordrerne er taget ud af planen, indtil varegrupperne har en regel."
+        },
+        "missing_gtc": {
+          "title": "Ordrer uden teknologigruppe",
+          "text": "Ordrerne har ingen GTC i M3 og lægges sidst i planen. Ret GTC i M3, eller afgør, hvor de skal køre."
+        },
+        "missing_dimensions": {
+          "title": "Ordrer uden mål i varenavnet",
+          "text": "Højde og bredde kunne ikke læses ud af varenavnet, så ordrerne kan ikke sorteres efter størrelse."
+        },
+        "schedule_no_mismatch": {
+          "title": "Schedule-numre, der ikke er ens",
+          "text": "Eksportens tre kolonner med schedule-nummer er ikke ens. Den valgte kolonne bruges."
+        }
+      }
+    },
+    "schedule": {
+      "title": "Tidsplan",
+      "lead": "Sæt startdato, starttid og schedule-nummer på en eller flere blokke ad gangen.",
+      "progress": "{{done}} af {{total}} blokke har tidsplan",
+      "columns": {
+        "block": "Blok",
+        "family": "Familie og størrelse",
+        "orders": "Ordrer",
+        "positions": "Plads",
+        "date": "Startdato",
+        "time": "Starttid",
+        "scheduleNo": "Schedule-nr."
+      },
+      "notSet": "Ikke sat",
+      "selectGroup": "Vælg alle blokke i {{name}}",
+      "selectBlock": "Vælg blok {{block}}",
+      "selected": "blokke valgt",
+      "date": "Startdato",
+      "time": "Starttid",
+      "scheduleNo": "Schedule-nummer",
+      "apply": "Gem",
+      "clear": "Fravælg",
+      "saving": "Gemmer …",
+      "emptyTitle": "Ingen blokke at planlægge",
+      "emptyText": "Når planen er dannet, vises blokkene her, klar til at få tid og schedule-nummer."
+    },
+    "send": {
+      "title": "Send til M3",
+      "lead": "Dan uploadfilen til M3 (PMS170MI) med den færdige rækkefølge og tidsplan.",
+      "checks": {
+        "plan": "Planen er dannet",
+        "planText": "{{orders}} i {{blocks}} blokke",
+        "scheduled": "Alle blokke har tidsplan",
+        "scheduledText": "{{done}} af {{total}} blokke har startdato, starttid og schedule-nummer",
+        "decisions": "Intet venter på beslutning",
+        "decisionsText": "{{count}} ordrer er taget ud af planen og kommer ikke med",
+        "decisionsOk": "Alle ordrer er placeret",
+        "flagged": "Markerede ordrer er set igennem",
+        "flaggedText": "{{count}} ordrer er markeret under Kræver beslutning"
+      },
+      "download": "Hent uploadfil",
+      "notReady": "Filen kan dannes, når alle blokke har tidsplan.",
+      "ready": "Filen er klar til upload i M3.",
+      "preview": "Uddrag af filen",
+      "previewMeta": "{{rows}} rækker · {{columns}} kolonner",
+      "emptyTitle": "Intet at sende",
+      "emptyText": "Uploadfilen kan dannes, når der er en plan med tidsplan."
+    },
+    "rules": {
+      "title": "Planlægningsregler",
+      "lead": "Reglerne, der lægger ordrerne i rækkefølge – skrevet, som en planlægger ville sige dem. Hver regel har en ejer, en version og en kilde.",
+      "loading": "Henter regler …",
+      "error": "Reglerne kunne ikke hentes.",
+      "contents": "Indhold"
+    },
+    "factories": {
+      "title": "Fabrikker",
+      "lead": "Fabrikker og arbejdsstationer. En fabrik arver de fælles regler og indstillinger og kan have sine egne.",
+      "structure": "Opbygning",
+      "m3": {
+        "company": "Selskab",
+        "division": "Division",
+        "facility": "Facilitet",
+        "warehouse": "Lager",
+        "planned_order_status_on_upload": "Status ved upload",
+        "warning_flags": "Advarsler accepteres"
+      },
+      "tabs": { "settings": "Indstillinger", "itemGroups": "Varegrupper", "gtc": "Teknologigrupper" },
+      "inherited": "Arvet fra {{scope}}",
+      "own": "Egen",
+      "itemGroup": "Varegruppe",
+      "family": "Kører sammen med",
+      "finishFirst": "Gøres færdig først",
+      "gtc": "Teknologigruppe",
+      "description": "Beskrivelse",
+      "noM3": "Arver M3-opsætningen fra fabrikken."
+    },
+    "history": {
+      "title": "Historik",
+      "lead": "Tidligere kørsler med de regelversioner, der blev brugt.",
+      "when": "Kørt",
+      "file": "Fil",
+      "orders": "Ordrer",
+      "inPlan": "I planen",
+      "blocks": "Blokke",
+      "flagged": "Uden regel",
+      "decisions": "At afgøre",
+      "scheduled": "Med tidsplan",
+      "current": "Aktuel",
+      "emptyTitle": "Ingen kørsler endnu",
+      "emptyText": "Hver kørsel gemmes med sine ordrer, regler og forklaringer."
+    }
+  },
+  "rule": {
+    "status": { "draft": "Kladde", "approved": "Godkendt", "retired": "Udgået" },
+    "version": "Version",
     "owner": "Ejer",
-    "noOwner": "Ingen ejer",
+    "noOwner": "Ingen ejer endnu",
     "scope": "Gælder for",
     "source": "Kilde",
-    "assumptions": "Antagelser",
-    "confirmed": "bekræftet",
-    "notConfirmed": "ikke bekræftet",
+    "confirmed": "Bekræftet",
+    "notConfirmed": "Ikke bekræftet",
     "scopeGlobal": "Alle fabrikker"
+  },
+  "settingValues": {
+    "all": "Alle statusser",
+    "list": "Kun udvalgte statusser",
+    "manual": "Planlæggeren sætter dem",
+    "pattern": "Efter mønster (år, uge, løbenummer)",
+    "schedule_no": "Første kolonne (G)",
+    "schedule_no_alt1": "Anden kolonne (AC)",
+    "schedule_no_alt2": "Tredje kolonne (AD)",
+    "item_group_table": "Varegruppetabellen",
+    "m3_field_f3": "Feltet F 3 i M3",
+    "item_name": "Varenavnet",
+    "m3_item_fields_then_name": "M3's målefelter, ellers varenavnet",
+    "empty": "Nej, feltet sendes tomt",
+    "from_order": "Ja, fra ordren",
+    "warn": "Advar og fortsæt",
+    "stop": "Stop importen"
+  },
+  "trace": {
+    "normalise": {
+      "in_scope": "Ordren er med i planen.",
+      "out_of_scope": "Ordren er ikke med i planen, fordi status {{status}} ikke er valgt."
+    },
+    "inherit": {
+      "not_applicable": "Ordren er ikke en splitdel.",
+      "no_parent": "Splitdelen peger på ordre {{ref}}, som ikke findes i filen. Den beholder sine egne oplysninger.",
+      "copied": "Splitdelen følger ordre {{ref}} og har overtaget dens oplysninger."
+    },
+    "family": {
+      "found": "Varegruppen {{item_group}} kører sammen med familien {{family}}.",
+      "not_found": "Varegruppen {{item_group}} findes ikke i varegruppetabellen, så ordren har ingen familie.",
+      "from_m3": "Familien {{family}} er hentet fra M3."
+    },
+    "dimension": {
+      "name": "{{Dimension}} er {{value}} mm, læst i varenavnet »{{item_name}}«.",
+      "m3_length": "{{Dimension}} er {{value}} mm, hentet fra M3.",
+      "not_found": "{{Dimension}} kunne ikke læses i varenavnet »{{item_name}}«."
+    },
+    "primary": {
+      "height": "For varegruppen {{item_group}} gøres højden færdig først.",
+      "width": "For varegruppen {{item_group}} gøres bredden færdig først.",
+      "no_rule": "Varegruppen {{item_group}} har ingen regel for, hvilket mål der gøres færdigt først."
+    },
+    "fallback": {
+      "not_needed": "Varegruppen har en regel.",
+      "legacy": "Uden regel sorteres ordren efter {{dimension}} og markeres »{{flag}}«, som i regnearket.",
+      "needs_decision": "Uden regel er ordren lagt under Kræver beslutning."
+    },
+    "sortvalues": {
+      "set": "Ordren sorteres først efter {{primary}} og dernæst efter {{secondary}}.",
+      "none": "Ordren har ingen sorteringsværdier."
+    },
+    "sequence": {
+      "placed": "Ordren ligger som nr. {{position}} i blok {{block}}.",
+      "excluded": "Ordren er ikke med i rækkefølgen.",
+      "needs_decision": "Ordren venter på en beslutning og er ikke lagt i rækkefølge."
+    },
+    "validate": {
+      "ok": "Ingen bemærkninger.",
+      "flags": "Markeret: {{flags}}."
+    }
   }
 }

@@ -9,7 +9,7 @@ Status per milestone in `prompts/MILESTONES.md`. "Verified" means covered by an 
 | M2 Import adapter | Done; client-file tests waiting for `fixtures/private/` |
 | M3 Rule engine, legacy parity | Done; golden sort keys verified, Excel sequence and 2 Dec counts waiting for client files |
 | M4 Export adapter | Done; template comparison waiting for client file |
-| M5 Planner screens | Not started (API endpoints for the flow exist) |
+| M5 Planner screens | Built: import, plan, Hvorfor her?, decisions, schedule, send; e2e flow test from golden data |
 | M6 Rule library | Read-only cards done; editing, drafts, "Prøv reglen" not started |
 | M7 Comparison and second factory | Not started |
 
@@ -79,6 +79,20 @@ make test      # factory-code guard, pytest, Playwright (needs the api on :8000)
 - Assumptions in `rules.yaml` are in English and appear so on the rule cards.
 - `make up` (Docker) not run in the build sandbox.
 
-## Next: M5
+## M5 – Planner screens and visual design
 
-Planner screens on top of the existing API: `POST /api/imports`, `POST /api/plans`, `GET /api/plans/{id}`, `GET /api/plans/{id}/orders/{order_no}/trace`, `PUT /api/plans/{id}/schedule`, `GET /api/plans/{id}/export`.
+- **The line.** Under the top bar, the five workflow steps are drawn as stations on a production line. Each station shows where the work stands (ordrer hentet, blokke, at afgøre, blokke med tidsplan, klar til at sende) and turns teal when done, amber when something needs a decision. Setup pages (regler, fabrikker, historik) sit to the right.
+- **Hent ordrer:** drop zone, validation report with key figures and issues, "Næste skridt" panel that creates the plan.
+- **Plan:** key figures, technology-group index with progress bars, search and "Kun markerede", virtualised grid with GTC bands and block markers. Clicking an order opens **Hvorfor her?**: a drawer with position, block and primary value, a one-line summary (GTC → familie → først → mål) and a timeline of every rule per step.
+- **Kræver beslutning:** grouped by reason, with item-group chips and the affected orders.
+- **Tidsplan:** blocks grouped by GTC; select one, several or a whole group and set date, time and schedule number in a floating action bar.
+- **Send til M3:** checklist, download (enabled when every block has a schedule), preview of the first rows of the PMS170MI file.
+- **Planlægningsregler** (read-only), **Fabrikker** (scope tree, M3 setup, settings, item groups, GTC with "Egen"/"Arvet fra"), **Historik**.
+- Design: editorial serif headings and key figures, hairlines instead of boxes, small-caps labels, tint for selection and run blocks; every value comes from `tokens.ts`.
+- New endpoints: `GET /api/imports`, `GET /api/plans`, `GET /api/plans/{id}/export/preview`; `/api/scopes` returns the factory config.
+- Tests: `e2e/shell.spec.ts` (menu, headings, language, no horizontal overflow at 1440 px, rule library) and `e2e/flow.spec.ts` (upload a CSV built from `seed/golden` → plan → Hvorfor her? → schedule all blocks → download).
+
+## Next
+
+- M5 open: deciding an order from "Kræver beslutning" (today the page shows and explains; the decision is made in the rule tables).
+- M6: rule editing, drafts, approval and "Prøv reglen".

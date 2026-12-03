@@ -1,46 +1,53 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { api, type RuleCard } from "../api/client";
-import { PageHead } from "../components/PageHead";
+import { Notice, PageHead } from "../components/ui";
 import { formatDate } from "../format";
 import { useFactory } from "../state/factory";
 
 const STEP_ORDER = ["1", "2", "3", "4", "5", "manual"];
 
-function Card({ rule }: { rule: RuleCard }) {
+function Rule({ rule }: { rule: RuleCard }) {
   const { t } = useTranslation();
   const scope = rule.scope_id === "global" ? t("rule.scopeGlobal") : rule.scope_id;
   return (
-    <article className="card" data-testid={`rule-${rule.key}`}>
-      <div className="card__top">
-        <h3 className="card__title">
-          {rule.title_da} <span className="code">({rule.key})</span>
+    <article className="rule" data-testid={`rule-${rule.key}`}>
+      <div className="rule__top">
+        <h3 className="rule__title">
+          {rule.title_da} <span className="code">{rule.key}</span>
         </h3>
         <span className={`badge badge--${rule.status}`}>{t(`rule.status.${rule.status}`)}</span>
       </div>
-      <p className="card__sentence">{rule.sentence_da}</p>
-      {rule.assumptions.length > 0 && (
-        <ul className="assumptions" aria-label={t("rule.assumptions")}>
-          {rule.assumptions.map((a) => (
-            <li key={a.text}>
-              {a.text} <em>({a.confirmed ? t("rule.confirmed") : t("rule.notConfirmed")})</em>
-            </li>
-          ))}
-        </ul>
-      )}
-      <div className="card__meta">
-        <span>{t("rule.version", { version: rule.version })}</span>
-        <span>
-          {t("rule.scope")}: {scope}
-        </span>
-        <span>
-          {t("rule.owner")}: {rule.owner ?? t("rule.noOwner")}
-          {rule.approved_at && ` · ${formatDate(rule.approved_at)}`}
-        </span>
-        <span title={rule.source}>
-          {t("rule.source")}: {rule.source}
-        </span>
-      </div>
+      <p className="rule__sentence">{rule.sentence_da}</p>
+      {rule.assumptions.map((a) => (
+        <p className="assumption" key={a.text}>
+          <span className={a.confirmed ? "flag flag--ok" : "flag"} aria-hidden />
+          <span>
+            {a.text} <em className="faint">· {a.confirmed ? t("rule.confirmed") : t("rule.notConfirmed")}</em>
+          </span>
+        </p>
+      ))}
+      <dl className="rule__meta">
+        <div>
+          <dt>{t("rule.version")}</dt>
+          <dd>{rule.version}</dd>
+        </div>
+        <div>
+          <dt>{t("rule.scope")}</dt>
+          <dd>{scope}</dd>
+        </div>
+        <div>
+          <dt>{t("rule.owner")}</dt>
+          <dd>
+            {rule.owner ?? t("rule.noOwner")}
+            {rule.approved_at && ` · ${formatDate(rule.approved_at)}`}
+          </dd>
+        </div>
+        <div>
+          <dt>{t("rule.source")}</dt>
+          <dd>{rule.source}</dd>
+        </div>
+      </dl>
     </article>
   );
 }
@@ -59,22 +66,39 @@ export function RulesPage() {
   return (
     <>
       <PageHead title={t("pages.rules.title")} lead={t("pages.rules.lead")} />
-      {isLoading && <p>{t("pages.rules.loading")}</p>}
-      {isError && <p className="notice">{t("pages.rules.error")}</p>}
-      <div className="steps">
-        {byStep.map(({ step, rules }) => (
-          <section key={step} aria-labelledby={`step-${step}`}>
-            <div className="step__head">
-              {step !== "manual" && <span className="step__num">{step}</span>}
-              <h2 id={`step-${step}`}>{t(`steps.${step}`)}</h2>
-            </div>
-            <div className="cards">
-              {rules.map((r) => (
-                <Card key={r.key} rule={r} />
-              ))}
-            </div>
-          </section>
-        ))}
+      {isLoading && <p className="muted">{t("pages.rules.loading")}</p>}
+      {isError && <Notice tone="error" title={t("pages.rules.error")} />}
+      <div className="rules">
+        <nav aria-label={t("pages.rules.contents")}>
+          <ul className="toc">
+            {byStep.map(({ step, rules }) => (
+              <li key={step}>
+                <a href={`#step-${step}`}>
+                  <span className="toc__num">{step === "manual" ? "·" : step}</span>
+                  {t(`steps.${step}`)}
+                  <span className="toc__count">{rules.length}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div>
+          {byStep.map(({ step, rules }) => (
+            <section key={step} id={`step-${step}`} className="rulestep" aria-labelledby={`step-title-${step}`}>
+              <span className="rulestep__num" aria-hidden>
+                {step === "manual" ? "·" : step}
+              </span>
+              <div>
+                <h2 id={`step-title-${step}`} className="rulestep__title">
+                  {t(`steps.${step}`)}
+                </h2>
+                {rules.map((r) => (
+                  <Rule key={r.key} rule={r} />
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
       </div>
     </>
   );

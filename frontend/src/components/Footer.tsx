@@ -13,28 +13,36 @@ export function Footer() {
     enabled: !!factoryId,
     refetchInterval: 30_000,
   });
+  const offline = isError || !factoryId;
   return (
     <footer className="footer" data-testid="footer">
-      {isError || !factoryId ? (
-        <span>{t("footer.offline")}</span>
-      ) : (
-        <>
-          <span>
-            {t("footer.factory")} <strong>{data?.scope.name_da ?? "…"}</strong>
-          </span>
-          <span className="footer__sep">|</span>
-          <span>
-            {t("footer.ruleSet")}{" "}
-            <strong>
-              {data ? t("footer.ruleSetValue", { approved: data.rules_approved, total: data.rules }) : "…"}
-            </strong>
-          </span>
-          <span className="footer__sep">|</span>
-          <span>
-            {t("footer.lastRun")} <strong>{data?.last_run ? formatDateTime(data.last_run.at) : t("footer.never")}</strong>
-          </span>
-        </>
-      )}
+      <div className="footer__group">
+        {offline ? (
+          <span>{t("footer.offline")}</span>
+        ) : (
+          <>
+            <span>
+              {t("footer.factory")} <strong>{data?.scope.name_da ?? "…"}</strong>
+            </span>
+            <span>
+              {t("footer.ruleSet")}{" "}
+              <strong>
+                {data ? t("footer.ruleSetValue", { approved: data.rules_approved, total: data.rules }) : "…"}
+              </strong>
+            </span>
+            <span>
+              {t("footer.lastRun")}{" "}
+              <strong>{data?.last_run ? formatDateTime(data.last_run.at) : t("footer.never")}</strong>
+            </span>
+          </>
+        )}
+      </div>
+      <div className="footer__group">
+        <span>
+          <span className="footer__dot" data-offline={offline} aria-hidden />
+          {offline ? t("footer.offline") : t("footer.online")}
+        </span>
+      </div>
     </footer>
   );
 }

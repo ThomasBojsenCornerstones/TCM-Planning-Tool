@@ -51,3 +51,26 @@ def test_rejected_file_gives_danish_message(client):
     res = client.post("/api/imports", params={"scope": FACTORY}, files={"file": ("x.csv", b"a;b\n1;2\n", "text/csv")})
     assert res.status_code == 422
     assert "Kolonneoverskrifterne" in res.json()["detail"]["message_da"]
+
+
+def test_history_lists(client, golden_rows):
+    orders = golden_orders(golden_rows)
+    data = xlsx_bytes([{k: v for k, v in o.items() if k != "source_row"} for o in orders])
+    imp = client.post("/api/imports", params={"scope": FACTORY}, files={"file": ("a.xlsx", data, "x")}).json()
+    plan = client.post("/api/plans", json={"import_id": imp["id"]}).json()
+    imports = client.get("/api/imports", params={"scope": FACTORY}).json()
+    assert imports[0]["id"] == imp["id"] and imports[0]["filename"] == "a.xlsx"
+    plans = client.get("/api/plans", params={"scope": FACTORY}).json()
+    assert plans[0]["id"] == plan["id"] and plans[0]["filename"] == "a.xlsx" and plans[0]["scheduled_blocks"] == 0
+    scopes = client.get("/api/scopes").json()
+    assert any(s["config"].get("m3") for s in scopes)
+
+
+def test_export_preview(client, golden_rows):
+    orders = golden_orders(golden_rows)
+    data = xlsx_bytes([{k: v for k, v in o.items() if k != "source_row"} for o in orders])
+    imp = client.post("/api/imports", params={"scope": FACTORY}, files={"file": ("a.xlsx", data, "x")}).json()
+    plan = client.post("/api/plans", json={"import_id": imp["id"]}).json()
+    prev = client.get(f"/api/plans/{plan['id']}/export/preview", params={"limit": 3}).json()
+    assert len(prev["fields"]) == 34 and len(prev["rows"]) == 3 and prev["total_rows"] == 102
+    assert prev["rows"][0]["PLPN"] == plan["items"][0]["values"]["order_no"]

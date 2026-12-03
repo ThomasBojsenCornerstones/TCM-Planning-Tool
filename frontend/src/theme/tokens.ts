@@ -1,5 +1,5 @@
 /**
- * TCM Group identity (from tcmgroup.dk). The only source of colours, fonts and sizes in the interface.
+ * TCM Group identity (from tcmgroup.dk). The only source of colours, fonts, sizes and motion in the interface.
  * Components use the CSS variables produced by `cssVariables()`, never literal values.
  */
 
@@ -7,20 +7,28 @@ export const color = {
   ink: "#151515", // headings, footer background
   text: "#333333", // body, tables, forms
   textSecondary: "#6D6E70", // secondary text, M3 codes
-  primary: "#238296", // primary button
+  textFaint: "#9C9D9F",
+  primary: "#238296", // primary button, the line
   primaryHover: "#1C6B7C",
+  primaryDeep: "#155866",
+  primarySoft: "#F1F7F7",
   onPrimary: "#FFFFFF",
   tint: "#E0EDED", // selected rows, run-block bands
   page: "#F8F8F8", // page background
-  surface: "#FFFFFF", // header, cards
+  surface: "#FFFFFF", // header, panels
+  sunken: "#F3F3F2",
   border: "#E7E7E7",
+  borderStrong: "#D6D6D6",
+  hairline: "#EFEFEF",
   onInk: "#FFFFFF",
-  onInkMuted: "#A9AAAB",
-  warning: "#B7862B", // muted amber: "Kræver beslutning"
-  warningTint: "#F6EEDC",
+  onInkMuted: "#9FA0A2",
+  warning: "#A8791F", // muted amber: "Kræver beslutning"
+  warningTint: "#F8F1E2",
   error: "#A94442", // muted red: errors
-  errorTint: "#F4E1E0",
+  errorTint: "#F6E5E4",
   success: "#4E7D5B",
+  successTint: "#E8F0EA",
+  overlay: "rgba(21, 21, 21, 0.28)",
 } as const;
 
 export const font = {
@@ -29,24 +37,27 @@ export const font = {
 } as const;
 
 export const size = {
+  display: "44px", // key figures
+  figure: "30px",
   pageTitle: "28px",
   sectionTitle: "18px",
-  menu: "13px",
+  lead: "16px",
   body: "14px",
+  menu: "13px",
   small: "12px",
-  code: "12px",
-  lead: "15px",
-  badge: "11px",
-  wordmark: "22px",
+  micro: "11px",
+  wordmark: "21px",
 } as const;
 
 export const weight = {
   heading: 900,
   body: 400,
   strong: 600,
+  bold: 700,
 } as const;
 
 export const space = {
+  xxs: "2px",
   xs: "4px",
   sm: "8px",
   md: "16px",
@@ -56,12 +67,24 @@ export const space = {
 } as const;
 
 export const layout = {
-  headerHeight: "72px",
-  navHeight: "48px",
-  footerHeight: "36px",
-  contentMax: "1600px",
+  topbarHeight: "64px",
+  railHeight: "76px",
+  footerHeight: "32px",
+  contentMax: "1480px",
+  gutter: "48px",
   radius: "2px",
-  shadow: "0 8px 24px rgba(21, 21, 21, 0.08)",
+  radiusLg: "4px",
+  rowHeight: "38px",
+  drawerWidth: "560px",
+  shadowSm: "0 1px 2px rgba(21, 21, 21, 0.06)",
+  shadow: "0 6px 20px rgba(21, 21, 21, 0.07)",
+  shadowLg: "0 24px 64px rgba(21, 21, 21, 0.16)",
+} as const;
+
+export const motion = {
+  fast: "120ms",
+  base: "220ms",
+  ease: "cubic-bezier(0.2, 0.7, 0.2, 1)",
 } as const;
 
 /** CSS custom properties for :root, generated from the tokens above. */
@@ -78,6 +101,7 @@ export function cssVariables(): Record<string, string> {
   add("weight", weight);
   add("space", space);
   add("layout", layout);
+  add("motion", motion);
   return vars;
 }
 
