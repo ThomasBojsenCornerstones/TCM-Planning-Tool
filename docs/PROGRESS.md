@@ -92,6 +92,10 @@ make test      # factory-code guard, pytest, Playwright (needs the api on :8000)
 - New endpoints: `GET /api/imports`, `GET /api/plans`, `GET /api/plans/{id}/export/preview`; `/api/scopes` returns the factory config.
 - Tests: `e2e/shell.spec.ts` (menu, headings, language, no horizontal overflow at 1440 px, rule library) and `e2e/flow.spec.ts` (upload a CSV built from `seed/golden` → plan → Hvorfor her? → schedule all blocks → download).
 
+## Demo data
+
+`fixtures/demo/` holds two CMS100 exports built from `seed/golden` (`scripts/make_demo_import.py`); `tests/test_demo_files.py` checks they import and plan.
+
 ## Next
 
 - M5 open: deciding an order from "Kræver beslutning" (today the page shows and explains; the decision is made in the rule tables).
